@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-intent-posttraining"
+version = "0.1.0"
+description = "LoRA post-training and vLLM inference optimization for e-commerce intent classification"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Danni Gong"}
+]
+dependencies = [
+  "accelerate>=0.30.0",
+  "datasets>=2.19.0",
+  "huggingface-hub>=0.23.0",
+  "numpy>=1.26.0",
+  "pandas>=2.0.0",
+  "peft>=0.11.0",
+  "pyyaml>=6.0.0",
+  "scikit-learn>=1.4.0",
+  "torch>=2.2.0",
+  "transformers>=4.41.0",
+]
+
+[project.optional-dependencies]
+vllm = [
+  "vllm>=0.5.0",
+]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.5.0",
+]
+
+[project.scripts]
+intent-prepare-data = "intent_llm.data:main"
+intent-train-lora = "intent_llm.train_lora:main"
+intent-evaluate = "intent_llm.evaluate:main"
+intent-benchmark = "intent_llm.benchmark:main"
+intent-hf-infer = "intent_llm.inference_hf:main"
+intent-vllm-infer = "intent_llm.inference_vllm:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

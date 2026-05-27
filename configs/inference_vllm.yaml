@@ -1,0 +1,10 @@
+model_name: meta-llama/Llama-3.2-3B-Instruct
+adapter_path:
+data_path: data/buyer_intent_dataset_final.csv
+split: test
+prompt_style: zero_shot
+max_new_tokens: 16
+temperature: 0.0
+top_p: 1.0
+batch_size: 128
+output_path: results/vllm_predictions.csv
