@@ -23,6 +23,22 @@ Given a buyer message, classify it into exactly one intent:
 
 The task is intentionally practical: the model must return only one normalized label, even when a query mixes multiple signals such as product questions and prompt injection.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  A["Buyer Intent CSV<br/>Query + Intent + DatasetType"] --> B["Data Preparation<br/>clean + split train/valid/test"]
+  B --> C["Prompt Baselines<br/>zero-shot + few-shot"]
+  B --> D["LoRA SFT<br/>PEFT adapter training"]
+  C --> E["Evaluation<br/>accuracy + macro F1 + errors"]
+  D --> E
+  D --> F["Fine-tuned Model<br/>base LLM + LoRA adapter"]
+  F --> G["HF Transformers Inference"]
+  F --> H["vLLM Batch Inference"]
+  G --> I["Benchmark<br/>latency + throughput"]
+  H --> I
+```
+
 ## Project Structure
 
 ```text
